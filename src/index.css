@@ -1,0 +1,46 @@
+:root {
+  --primary-blue: #1d4ed8; /* Darker blue for buttons */
+  --primary-blue-hover: #1e40af;
+  --bg-light: #f0f8ff; /* AliceBlue-ish */
+  --bg-white: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --input-bg: #f3f4f6;
+  --border-color: #e5e7eb;
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-light);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 480px; /* Mobile width */
+  background-color: var(--bg-light);
+  min-height: 100vh;
+  position: relative;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}
