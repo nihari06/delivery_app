@@ -160,6 +160,34 @@ const Sidebar = ({ isOpen, onClose }) => {
                             </button>
                         );
                     })}
+
+                    {/* Sign Out */}
+                    <button
+                        onClick={() => {
+                            navigate('/login');
+                            onClose();
+                        }}
+                        style={{
+                            width: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '1rem',
+                            padding: '1rem 1.5rem',
+                            border: 'none',
+                            backgroundColor: 'transparent',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            borderBottom: '1px solid #f3f4f6'
+                        }}
+                    >
+                        <span style={{ fontSize: '1.25rem' }}>🚪</span>
+                        <span style={{
+                            flex: 1,
+                            fontSize: '0.95rem',
+                            color: '#ef4444',
+                            fontWeight: '600'
+                        }}>Sign out</span>
+                    </button>
                 </div>
 
                 {/* Footer */}

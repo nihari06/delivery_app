@@ -115,7 +115,7 @@ const Settings = () => {
                     </div>
                 </div>
 
-                {/* Edit Profile Data */}
+                {/* Additional Details */}
                 <div style={{
                     backgroundColor: cardBg,
                     borderRadius: '0.75rem',
@@ -128,57 +128,118 @@ const Settings = () => {
                         fontWeight: '600',
                         color: textColor,
                         marginBottom: '1rem'
-                    }}>Edit Profile Information</h2>
-
-                    {Object.entries(formData).map(([key, value]) => (
-                        <div key={key} style={{ marginBottom: '1rem' }}>
-                            <label style={{
-                                display: 'block',
-                                fontSize: '0.85rem',
-                                color: labelColor,
-                                marginBottom: '0.5rem',
-                                textTransform: 'capitalize'
-                            }}>
-                                {key.replace(/([A-Z])/g, ' $1').trim()}
-                            </label>
-                            <input
-                                type="text"
-                                value={value}
-                                onChange={(e) => handleChange(key, e.target.value)}
-                                style={{
-                                    width: '100%',
-                                    padding: '0.75rem',
-                                    borderRadius: '0.5rem',
-                                    border: `1px solid ${darkMode ? '#4b5563' : '#d1d5db'}`,
-                                    backgroundColor: darkMode ? '#1f2937' : 'white',
-                                    color: textColor,
-                                    fontSize: '0.95rem'
-                                }}
-                            />
+                    }}>Additional Details</h2>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            padding: '0.75rem',
+                            backgroundColor: darkMode ? '#1f2937' : '#f9fafb',
+                            borderRadius: '0.5rem'
+                        }}>
+                            <span style={{ fontSize: '0.9rem', color: textColor }}>App Version</span>
+                            <span style={{ fontSize: '0.9rem', color: textColor, fontWeight: '600' }}>24.6</span>
                         </div>
-                    ))}
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            padding: '0.75rem',
+                            backgroundColor: darkMode ? '#1f2937' : '#f9fafb',
+                            borderRadius: '0.5rem'
+                        }}>
+                            <span style={{ fontSize: '0.9rem', color: textColor }}>Language</span>
+                            <span style={{ fontSize: '0.9rem', color: textColor, fontWeight: '600' }}>Place</span>
+                        </div>
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            padding: '0.75rem',
+                            backgroundColor: darkMode ? '#1f2937' : '#f9fafb',
+                            borderRadius: '0.5rem'
+                        }}>
+                            <span style={{ fontSize: '0.9rem', color: textColor }}>Notifications</span>
+                            <span style={{ fontSize: '0.9rem', color: '#22c55e', fontWeight: '600' }}>Enabled</span>
+                        </div>
+                    </div>
+                </div>
 
+                {/* More Options */}
+                <div style={{
+                    backgroundColor: cardBg,
+                    borderRadius: '0.75rem',
+                    overflow: 'hidden',
+                    boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
+                }}>
                     <button
-                        onClick={handleSave}
+                        onClick={() => alert('Terms & Conditions')}
                         style={{
                             width: '100%',
-                            backgroundColor: '#2563eb',
-                            color: 'white',
-                            padding: '0.875rem',
-                            borderRadius: '0.5rem',
-                            fontSize: '0.95rem',
-                            fontWeight: '600',
-                            border: 'none',
-                            cursor: 'pointer',
                             display: 'flex',
+                            justifyContent: 'space-between',
                             alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '0.5rem',
-                            marginTop: '1rem'
+                            padding: '1rem 1.25rem',
+                            border: 'none',
+                            backgroundColor: cardBg,
+                            borderBottom: `1px solid ${darkMode ? '#4b5563' : '#e5e7eb'}`,
+                            cursor: 'pointer',
+                            textAlign: 'left'
                         }}
                     >
-                        <Save size={18} />
-                        Save Changes
+                        <span style={{ fontSize: '0.95rem', color: textColor }}>Terms & Conditions</span>
+                        <span style={{ fontSize: '0.85rem', color: labelColor }}>›</span>
+                    </button>
+                    <button
+                        onClick={() => alert('Privacy Policy')}
+                        style={{
+                            width: '100%',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            padding: '1rem 1.25rem',
+                            border: 'none',
+                            backgroundColor: cardBg,
+                            borderBottom: `1px solid ${darkMode ? '#4b5563' : '#e5e7eb'}`,
+                            cursor: 'pointer',
+                            textAlign: 'left'
+                        }}
+                    >
+                        <span style={{ fontSize: '0.95rem', color: textColor }}>Privacy Policy</span>
+                        <span style={{ fontSize: '0.85rem', color: labelColor }}>›</span>
+                    </button>
+                    <button
+                        onClick={() => alert('Help & Support')}
+                        style={{
+                            width: '100%',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            padding: '1rem 1.25rem',
+                            border: 'none',
+                            backgroundColor: cardBg,
+                            borderBottom: `1px solid ${darkMode ? '#4b5563' : '#e5e7eb'}`,
+                            cursor: 'pointer',
+                            textAlign: 'left'
+                        }}
+                    >
+                        <span style={{ fontSize: '0.95rem', color: textColor }}>Help & Support</span>
+                        <span style={{ fontSize: '0.85rem', color: labelColor }}>›</span>
+                    </button>
+                    <button
+                        onClick={() => alert('About')}
+                        style={{
+                            width: '100%',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            padding: '1rem 1.25rem',
+                            border: 'none',
+                            backgroundColor: cardBg,
+                            cursor: 'pointer',
+                            textAlign: 'left'
+                        }}
+                    >
+                        <span style={{ fontSize: '0.95rem', color: textColor }}>About</span>
+                        <span style={{ fontSize: '0.85rem', color: labelColor }}>›</span>
                     </button>
                 </div>
             </div>

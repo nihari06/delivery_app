@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { TrendingUp, Calendar, DollarSign, ChevronRight, CreditCard, Package } from 'lucide-react';
+import { TrendingUp, Calendar, IndianRupee, ChevronRight, CreditCard, Package } from 'lucide-react';
 import Header from '../components/Header';
 import BottomNav from '../components/BottomNav';
 import Sidebar from '../components/Sidebar';
@@ -82,7 +82,7 @@ const Earnings = () => {
                             alignItems: 'center',
                             justifyContent: 'center'
                         }}>
-                            <DollarSign size={20} color="#2563eb" />
+                            <IndianRupee size={20} color="#2563eb" />
                         </div>
                         <div style={{ textAlign: 'left' }}>
                             <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#111827' }}>UPI Transfer</div>
@@ -391,6 +391,322 @@ const Earnings = () => {
                         fontSize: '1.1rem',
                         fontWeight: '700'
                     }}>+₹450</div>
+                </div>
+
+                {/* Detailed Meal Type Breakdown */}
+                <div style={{
+                    backgroundColor: 'white',
+                    borderRadius: '0.75rem',
+                    padding: '1.25rem',
+                    marginBottom: '1rem',
+                    boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
+                }}>
+                    <h3 style={{
+                        fontSize: '1rem',
+                        fontWeight: '600',
+                        color: '#111827',
+                        marginBottom: '0.25rem'
+                    }}>Detailed Meal Type Breakdown</h3>
+                    <p style={{
+                        fontSize: '0.85rem',
+                        color: '#6b7280',
+                        marginBottom: '1rem'
+                    }}>Orders delivered and earnings by meal type</p>
+
+                    {/* Tiffin (Breakfast) */}
+                    <div style={{
+                        padding: '1rem',
+                        backgroundColor: '#fff7ed',
+                        borderRadius: '0.5rem',
+                        marginBottom: '0.75rem',
+                        border: '1px solid #fed7aa'
+                    }}>
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            marginBottom: '0.75rem'
+                        }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <div style={{
+                                    width: '32px',
+                                    height: '32px',
+                                    borderRadius: '0.375rem',
+                                    background: 'linear-gradient(135deg, #fb923c 0%, #f97316 100%)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '1rem'
+                                }}>🌅</div>
+                                <div>
+                                    <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#111827' }}>
+                                        Tiffin (Breakfast)
+                                    </div>
+                                    <div style={{ fontSize: '0.8rem', color: '#6b7280' }}>
+                                        40 orders delivered
+                                    </div>
+                                </div>
+                            </div>
+                            <div style={{ textAlign: 'right' }}>
+                                <div style={{ fontSize: '0.85rem', color: '#6b7280', marginBottom: '0.125rem' }}>
+                                    Earnings
+                                </div>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '700', color: '#111827' }}>
+                                    ₹1750
+                                </div>
+                            </div>
+                        </div>
+                        <div style={{
+                            display: 'flex',
+                            gap: '0.75rem',
+                            paddingTop: '0.75rem',
+                            borderTop: '1px solid #fed7aa'
+                        }}>
+                            <div style={{ flex: 1 }}>
+                                <div style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '0.25rem' }}>
+                                    Vegetarian
+                                </div>
+                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#16a34a' }}>
+                                    25 orders
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#16a34a' }}>
+                                    ₹40-50 per order
+                                </div>
+                            </div>
+                            <div style={{ flex: 1 }}>
+                                <div style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '0.25rem' }}>
+                                    Non-Vegetarian
+                                </div>
+                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#dc2626' }}>
+                                    15 orders
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#dc2626' }}>
+                                    ₹50-60 per order
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Lunch */}
+                    <div style={{
+                        padding: '1rem',
+                        backgroundColor: '#fef3c7',
+                        borderRadius: '0.5rem',
+                        marginBottom: '0.75rem',
+                        border: '1px solid #fde047'
+                    }}>
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            marginBottom: '0.75rem'
+                        }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <div style={{
+                                    width: '32px',
+                                    height: '32px',
+                                    borderRadius: '0.375rem',
+                                    background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '1rem'
+                                }}>🍱</div>
+                                <div>
+                                    <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#111827' }}>
+                                        Lunch
+                                    </div>
+                                    <div style={{ fontSize: '0.8rem', color: '#6b7280' }}>
+                                        35 orders delivered
+                                    </div>
+                                </div>
+                            </div>
+                            <div style={{ textAlign: 'right' }}>
+                                <div style={{ fontSize: '0.85rem', color: '#6b7280', marginBottom: '0.125rem' }}>
+                                    Earnings
+                                </div>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '700', color: '#111827' }}>
+                                    ₹2100
+                                </div>
+                            </div>
+                        </div>
+                        <div style={{
+                            display: 'flex',
+                            gap: '0.75rem',
+                            paddingTop: '0.75rem',
+                            borderTop: '1px solid #fde047'
+                        }}>
+                            <div style={{ flex: 1 }}>
+                                <div style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '0.25rem' }}>
+                                    Vegetarian
+                                </div>
+                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#16a34a' }}>
+                                    20 orders
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#16a34a' }}>
+                                    ₹55-65 per order
+                                </div>
+                            </div>
+                            <div style={{ flex: 1 }}>
+                                <div style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '0.25rem' }}>
+                                    Non-Vegetarian
+                                </div>
+                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#dc2626' }}>
+                                    15 orders
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#dc2626' }}>
+                                    ₹65-75 per order
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Dinner */}
+                    <div style={{
+                        padding: '1rem',
+                        backgroundColor: '#e0e7ff',
+                        borderRadius: '0.5rem',
+                        marginBottom: '0.75rem',
+                        border: '1px solid #c7d2fe'
+                    }}>
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            marginBottom: '0.75rem'
+                        }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <div style={{
+                                    width: '32px',
+                                    height: '32px',
+                                    borderRadius: '0.375rem',
+                                    background: 'linear-gradient(135deg, #818cf8 0%, #6366f1 100%)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '1rem'
+                                }}>🌙</div>
+                                <div>
+                                    <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#111827' }}>
+                                        Dinner
+                                    </div>
+                                    <div style={{ fontSize: '0.8rem', color: '#6b7280' }}>
+                                        18 orders delivered
+                                    </div>
+                                </div>
+                            </div>
+                            <div style={{ textAlign: 'right' }}>
+                                <div style={{ fontSize: '0.85rem', color: '#6b7280', marginBottom: '0.125rem' }}>
+                                    Earnings
+                                </div>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '700', color: '#111827' }}>
+                                    ₹1350
+                                </div>
+                            </div>
+                        </div>
+                        <div style={{
+                            display: 'flex',
+                            gap: '0.75rem',
+                            paddingTop: '0.75rem',
+                            borderTop: '1px solid #c7d2fe'
+                        }}>
+                            <div style={{ flex: 1 }}>
+                                <div style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '0.25rem' }}>
+                                    Vegetarian
+                                </div>
+                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#16a34a' }}>
+                                    10 orders
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#16a34a' }}>
+                                    ₹70-80 per order
+                                </div>
+                            </div>
+                            <div style={{ flex: 1 }}>
+                                <div style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '0.25rem' }}>
+                                    Non-Vegetarian
+                                </div>
+                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#dc2626' }}>
+                                    8 orders
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#dc2626' }}>
+                                    ₹80-90 per order
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Snacks */}
+                    <div style={{
+                        padding: '1rem',
+                        backgroundColor: '#fce7f3',
+                        borderRadius: '0.5rem',
+                        border: '1px solid #fbcfe8'
+                    }}>
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            marginBottom: '0.75rem'
+                        }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <div style={{
+                                    width: '32px',
+                                    height: '32px',
+                                    borderRadius: '0.375rem',
+                                    background: 'linear-gradient(135deg, #f472b6 0%, #ec4899 100%)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '1rem'
+                                }}>🍿</div>
+                                <div>
+                                    <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#111827' }}>
+                                        Snacks
+                                    </div>
+                                    <div style={{ fontSize: '0.8rem', color: '#6b7280' }}>
+                                        5 orders delivered
+                                    </div>
+                                </div>
+                            </div>
+                            <div style={{ textAlign: 'right' }}>
+                                <div style={{ fontSize: '0.85rem', color: '#6b7280', marginBottom: '0.125rem' }}>
+                                    Earnings
+                                </div>
+                                <div style={{ fontSize: '1.1rem', fontWeight: '700', color: '#111827' }}>
+                                    ₹250
+                                </div>
+                            </div>
+                        </div>
+                        <div style={{
+                            display: 'flex',
+                            gap: '0.75rem',
+                            paddingTop: '0.75rem',
+                            borderTop: '1px solid #fbcfe8'
+                        }}>
+                            <div style={{ flex: 1 }}>
+                                <div style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '0.25rem' }}>
+                                    Vegetarian
+                                </div>
+                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#16a34a' }}>
+                                    3 orders
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#16a34a' }}>
+                                    ₹45-55 per order
+                                </div>
+                            </div>
+                            <div style={{ flex: 1 }}>
+                                <div style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '0.25rem' }}>
+                                    Non-Vegetarian
+                                </div>
+                                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: '#dc2626' }}>
+                                    2 orders
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#dc2626' }}>
+                                    ₹55-65 per order
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Payment History */}

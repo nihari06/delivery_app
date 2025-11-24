@@ -54,6 +54,7 @@ const Slots = () => {
         const dateStr = selectedDate.toDateString();
         if (!isSlotBooked(mealType, dateStr)) {
             bookSlot({ mealType, date: dateStr });
+            alert(`You have booked the slot for this ${mealType}`);
         }
     };
 

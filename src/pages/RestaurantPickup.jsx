@@ -21,10 +21,23 @@ const RestaurantPickup = () => {
             .filter(order => order.customerType === customerType)
             .forEach(order => {
                 const qty = order.quantity || 1;
-                if (order.isVeg) {
-                    counts[order.mealType].veg += qty;
+
+                // For hostel members with Lunch, count both Tiffin and Lunch
+                if (customerType === 'Hosteler' && order.mealType === 'Lunch') {
+                    if (order.isVeg) {
+                        counts.Tiffin.veg += qty;
+                        counts.Lunch.veg += qty;
+                    } else {
+                        counts.Tiffin.nonVeg += qty;
+                        counts.Lunch.nonVeg += qty;
+                    }
                 } else {
-                    counts[order.mealType].nonVeg += qty;
+                    // Regular counting for other cases
+                    if (order.isVeg) {
+                        counts[order.mealType].veg += qty;
+                    } else {
+                        counts[order.mealType].nonVeg += qty;
+                    }
                 }
             });
         return counts;
@@ -313,37 +326,58 @@ const RestaurantPickup = () => {
                                         }}>{order.customerName}</div>
                                         <div style={{
                                             display: 'flex',
+                                            flexDirection: 'column',
                                             gap: '0.5rem',
-                                            alignItems: 'center',
-                                            flexWrap: 'wrap'
+                                            alignItems: 'flex-start'
                                         }}>
-                                            <span style={{
-                                                fontSize: '0.75rem',
-                                                backgroundColor: getMealTypeColor(order.mealType).bg,
-                                                color: getMealTypeColor(order.mealType).text,
-                                                padding: '0.25rem 0.625rem',
-                                                borderRadius: '0.25rem',
-                                                fontWeight: '600'
-                                            }}>
-                                                {order.mealType}
-                                            </span>
-                                            <span style={{
-                                                fontSize: '0.75rem',
-                                                backgroundColor: order.isVeg ? '#dcfce7' : '#fee2e2',
-                                                color: order.isVeg ? '#16a34a' : '#dc2626',
-                                                padding: '0.25rem 0.625rem',
-                                                borderRadius: '0.25rem',
-                                                fontWeight: '600'
-                                            }}>
-                                                {order.isVeg ? 'Veg' : 'Non-Veg'}
-                                            </span>
-                                            <span style={{
-                                                fontSize: '0.8rem',
-                                                color: '#6b7280',
-                                                marginLeft: '0.25rem'
-                                            }}>
-                                                Qty: {order.quantity || 1}
-                                            </span>
+                                            {/* Show Tiffin badge first for hostel members with Lunch */}
+                                            {order.customerType === 'Hosteler' && order.mealType === 'Lunch' && (
+                                                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                                                    <span style={{
+                                                        fontSize: '0.75rem',
+                                                        backgroundColor: getMealTypeColor('Tiffin').bg,
+                                                        color: getMealTypeColor('Tiffin').text,
+                                                        padding: '0.25rem 0.625rem',
+                                                        borderRadius: '0.25rem',
+                                                        fontWeight: '600'
+                                                    }}>
+                                                        Tiffin
+                                                    </span>
+                                                    <span style={{
+                                                        fontSize: '0.75rem',
+                                                        backgroundColor: order.isVeg ? '#dcfce7' : '#fee2e2',
+                                                        color: order.isVeg ? '#16a34a' : '#dc2626',
+                                                        padding: '0.25rem 0.625rem',
+                                                        borderRadius: '0.25rem',
+                                                        fontWeight: '600'
+                                                    }}>
+                                                        {order.isVeg ? 'Veg' : 'Non-Veg'}
+                                                    </span>
+                                                </div>
+                                            )}
+                                            {/* Show main meal type badge */}
+                                            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                                                <span style={{
+                                                    fontSize: '0.75rem',
+                                                    backgroundColor: getMealTypeColor(order.mealType).bg,
+                                                    color: getMealTypeColor(order.mealType).text,
+                                                    padding: '0.25rem 0.625rem',
+                                                    borderRadius: '0.25rem',
+                                                    fontWeight: '600'
+                                                }}>
+                                                    {order.mealType}
+                                                </span>
+                                                <span style={{
+                                                    fontSize: '0.75rem',
+                                                    backgroundColor: order.isVeg ? '#dcfce7' : '#fee2e2',
+                                                    color: order.isVeg ? '#16a34a' : '#dc2626',
+                                                    padding: '0.25rem 0.625rem',
+                                                    borderRadius: '0.25rem',
+                                                    fontWeight: '600'
+                                                }}>
+                                                    {order.isVeg ? 'Veg' : 'Non-Veg'}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

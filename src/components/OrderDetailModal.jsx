@@ -146,47 +146,83 @@ const OrderDetailModal = ({ order, onClose, onMarkDelivered, onNavigate }) => {
                     }}>Order Information</h3>
 
                     <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: '1fr 1fr',
+                        display: 'flex',
+                        flexDirection: 'column',
                         gap: '0.75rem'
                     }}>
-                        <div>
+                        {/* Show Tiffin for hostel members with Lunch */}
+                        {order.customerType === 'Hosteler' && order.mealType === 'Lunch' && (
+                            <div style={{
+                                padding: '0.75rem',
+                                backgroundColor: 'white',
+                                borderRadius: '0.5rem',
+                                border: '1px solid #e5e7eb'
+                            }}>
+                                <p style={{
+                                    fontSize: '0.8rem',
+                                    color: '#6b7280',
+                                    marginBottom: '0.5rem'
+                                }}>Meal Type</p>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                    <span style={{
+                                        backgroundColor: '#2563eb',
+                                        color: 'white',
+                                        padding: '0.375rem 0.75rem',
+                                        borderRadius: '0.375rem',
+                                        fontSize: '0.85rem',
+                                        fontWeight: '600'
+                                    }}>Tiffin</span>
+                                    <span style={{
+                                        backgroundColor: order.isVeg ? '#dcfce7' : '#fee2e2',
+                                        color: order.isVeg ? '#16a34a' : '#dc2626',
+                                        padding: '0.375rem 0.75rem',
+                                        borderRadius: '0.375rem',
+                                        fontSize: '0.85rem',
+                                        fontWeight: '600'
+                                    }}>{order.isVeg ? 'Veg' : 'Non-Veg'}</span>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Main meal type */}
+                        <div style={{
+                            padding: '0.75rem',
+                            backgroundColor: 'white',
+                            borderRadius: '0.5rem',
+                            border: '1px solid #e5e7eb'
+                        }}>
                             <p style={{
                                 fontSize: '0.8rem',
                                 color: '#6b7280',
-                                marginBottom: '0.25rem'
+                                marginBottom: '0.5rem'
                             }}>Meal Type</p>
-                            <p style={{
-                                fontSize: '0.95rem',
-                                color: '#111827',
-                                fontWeight: '500'
-                            }}>{order.mealType}</p>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                <span style={{
+                                    backgroundColor: '#2563eb',
+                                    color: 'white',
+                                    padding: '0.375rem 0.75rem',
+                                    borderRadius: '0.375rem',
+                                    fontSize: '0.85rem',
+                                    fontWeight: '600'
+                                }}>{order.mealType}</span>
+                                <span style={{
+                                    backgroundColor: order.isVeg ? '#dcfce7' : '#fee2e2',
+                                    color: order.isVeg ? '#16a34a' : '#dc2626',
+                                    padding: '0.375rem 0.75rem',
+                                    borderRadius: '0.375rem',
+                                    fontSize: '0.85rem',
+                                    fontWeight: '600'
+                                }}>{order.isVeg ? 'Veg' : 'Non-Veg'}</span>
+                            </div>
                         </div>
-                        <div>
-                            <p style={{
-                                fontSize: '0.8rem',
-                                color: '#6b7280',
-                                marginBottom: '0.25rem'
-                            }}>Type</p>
-                            <p style={{
-                                fontSize: '0.95rem',
-                                color: '#111827',
-                                fontWeight: '500'
-                            }}>{order.isVeg ? 'Veg' : 'Non-Veg'}</p>
-                        </div>
-                        <div>
-                            <p style={{
-                                fontSize: '0.8rem',
-                                color: '#6b7280',
-                                marginBottom: '0.25rem'
-                            }}>Quantity</p>
-                            <p style={{
-                                fontSize: '0.95rem',
-                                color: '#111827',
-                                fontWeight: '500'
-                            }}>{order.quantity || 1}</p>
-                        </div>
-                        <div>
+
+                        {/* Time Slot */}
+                        <div style={{
+                            padding: '0.75rem',
+                            backgroundColor: 'white',
+                            borderRadius: '0.5rem',
+                            border: '1px solid #e5e7eb'
+                        }}>
                             <p style={{
                                 fontSize: '0.8rem',
                                 color: '#6b7280',
@@ -196,7 +232,11 @@ const OrderDetailModal = ({ order, onClose, onMarkDelivered, onNavigate }) => {
                                 fontSize: '0.95rem',
                                 color: '#111827',
                                 fontWeight: '500'
-                            }}>{order.timeSlot || '12:30 PM'}</p>
+                            }}>
+                                {order.customerType === 'Hosteler' && order.mealType === 'Lunch'
+                                    ? '7:30 AM - 8:00 AM'
+                                    : (order.timeSlot || '12:30 PM')}
+                            </p>
                         </div>
                     </div>
                 </div>

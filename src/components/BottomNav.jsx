@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Home, ShoppingBag, Calendar, DollarSign, History } from 'lucide-react';
+import { Home, ShoppingBag, Calendar, IndianRupee, History } from 'lucide-react';
 
 const BottomNav = ({ badge = 0 }) => {
     const navigate = useNavigate();
@@ -10,7 +10,7 @@ const BottomNav = ({ badge = 0 }) => {
         { name: 'Dashboard', path: '/dashboard', icon: Home },
         { name: 'Live Orders', path: '/live-orders', icon: ShoppingBag, badge: true },
         { name: 'Slots', path: '/slots', icon: Calendar },
-        { name: 'Earnings', path: '/earnings', icon: DollarSign },
+        { name: 'Earnings', path: '/earnings', icon: IndianRupee },
         { name: 'Past Orders', path: '/past-orders', icon: History }
     ];
 

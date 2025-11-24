@@ -131,7 +131,11 @@ const LiveOrders = () => {
                                     fontSize: '0.9rem'
                                 }}>
                                     <Clock size={16} color="#6b7280" />
-                                    <span>{order.timeSlot || '12:30 PM - 1:00 PM'}</span>
+                                    <span>
+                                        {order.customerType === 'Hosteler' && order.mealType === 'Lunch'
+                                            ? '7:30 AM - 8:00 AM'
+                                            : (order.timeSlot || '12:30 PM - 1:00 PM')}
+                                    </span>
                                 </div>
                                 <div style={{
                                     display: 'flex',

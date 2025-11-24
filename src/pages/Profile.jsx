@@ -236,48 +236,6 @@ const Profile = () => {
                     </span>
                 </label>
             </div>
-
-            {/* Sign Out */}
-            <div style={{
-                backgroundColor: 'white',
-                margin: '0 1rem 1rem 1rem',
-                borderRadius: '0.75rem',
-                overflow: 'hidden',
-                boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)'
-            }}>
-                <button
-                    onClick={() => navigate('/login')}
-                    style={{
-                        width: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '1rem',
-                        padding: '1rem 1.5rem',
-                        border: 'none',
-                        backgroundColor: 'white',
-                        cursor: 'pointer',
-                        textAlign: 'left'
-                    }}
-                >
-                    <div style={{
-                        width: '40px',
-                        height: '40px',
-                        borderRadius: '50%',
-                        backgroundColor: '#fee2e2',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '1.25rem'
-                    }}>
-                        🚪
-                    </div>
-                    <span style={{
-                        fontSize: '0.95rem',
-                        color: '#ef4444',
-                        fontWeight: '600'
-                    }}>Sign out</span>
-                </button>
-            </div>
         </div>
     );
 };

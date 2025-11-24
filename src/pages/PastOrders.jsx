@@ -142,24 +142,16 @@ const PastOrders = () => {
                                             color: '#6b7280'
                                         }}>#{delivery.id}</p>
                                     </div>
-                                    <div style={{ textAlign: 'right' }}>
-                                        <div style={{
-                                            fontSize: '1.1rem',
-                                            fontWeight: '700',
-                                            color: '#111827',
-                                            marginBottom: '0.25rem'
-                                        }}>₹{delivery.amount}</div>
-                                        <span style={{
-                                            backgroundColor: getMealTypeColor(),
-                                            color: 'white',
-                                            padding: '0.25rem 0.5rem',
-                                            borderRadius: '0.25rem',
-                                            fontSize: '0.75rem',
-                                            fontWeight: '600'
-                                        }}>
-                                            {delivery.mealType}
-                                        </span>
-                                    </div>
+                                    <span style={{
+                                        backgroundColor: getMealTypeColor(),
+                                        color: 'white',
+                                        padding: '0.25rem 0.5rem',
+                                        borderRadius: '0.25rem',
+                                        fontSize: '0.75rem',
+                                        fontWeight: '600'
+                                    }}>
+                                        {delivery.mealType}
+                                    </span>
                                 </div>
 
                                 <div style={{
